@@ -1,0 +1,73 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Inter:wght@400;700&family=Noto+Sans+KR:wght@400;700;900&display=swap');
+
+@theme {
+  --font-sans: "Fredoka", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-korean: "Noto Sans KR", sans-serif;
+  
+  --color-kahoot-red: #e21b3c;
+  --color-kahoot-blue: #1368ce;
+  --color-kahoot-yellow: #ffa602;
+  --color-kahoot-green: #26890c;
+  --color-kahoot-purple: #46178f;
+  --color-kahoot-dark: #333333;
+}
+
+@layer base {
+  body {
+    @apply bg-[#F0F7FF] text-slate-800 font-sans;
+  }
+}
+
+.kahoot-header {
+  @apply h-20 bg-white/50 backdrop-blur-md flex items-center justify-between px-6 md:px-10 shadow-sm border-b border-blue-100;
+}
+
+.question-card {
+  @apply bg-white rounded-[48px] flex flex-col items-center justify-center p-8 md:p-12 text-[#333] relative shadow-2xl border-b-[16px] border-slate-100 min-h-[300px];
+}
+
+.kahoot-btn {
+  @apply relative overflow-hidden rounded-[32px] py-6 px-4 md:py-8 md:px-6 
+         flex items-center justify-start gap-4 text-white font-black text-2xl md:text-3xl
+         transition-all duration-200 active:translate-y-1 shadow-[0_8px_0_rgba(0,0,0,0.2)]
+         hover:scale-[1.03] cursor-pointer border-none;
+}
+
+/* Specific button symbols from Kahoot */
+.kahoot-btn::before {
+  font-size: 1.5em;
+  margin-right: 0.5em;
+  opacity: 0.8;
+}
+
+.btn-a { @apply bg-[#E21B3C]; }
+.btn-b { @apply bg-[#1368CE]; }
+.btn-c { @apply bg-[#D89E00]; }
+.btn-d { @apply bg-[#26890C]; }
+
+.score-box {
+  @apply bg-white text-kahoot-purple px-6 py-2 rounded-xl font-black text-xl shadow-lg border border-slate-100;
+}
+
+.badge {
+  @apply bg-slate-100 text-slate-400 px-4 py-2 rounded-xl text-xs font-black uppercase tracking-widest mb-4;
+}
+
+.card-flip-inner {
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+.card-flip-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.card-back {
+  transform: rotateY(180deg);
+}
